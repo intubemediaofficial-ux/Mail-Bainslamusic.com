@@ -20,7 +20,8 @@ export default function MeetingsPage() {
   const [list, setList] = useState<Meeting[] | null>(null);
   const [cfg, setCfg] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
-  const link = typeof window !== "undefined" ? `${window.location.origin}/book` : "/book";
+  const [link, setLink] = useState("/book");
+  useEffect(() => { setLink(`${window.location.origin}/book`); }, []);
 
   const load = useCallback(async () => {
     try {
